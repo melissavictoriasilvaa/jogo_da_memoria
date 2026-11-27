@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Music Memory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mobile-container">
+        
+    
+        <section id="splash-screen" class="screen active">
+            <div class="splash-content">
+                <h1 class="main-title">Music</h1>
+                <p class="sub-title">Memory</p>
+
+               <div class="logo-cards">
+    <div class="mini-card card-left">
+        <img src="IMG/nota 1.png" alt="Carta 1" style="width: 50px; height: 60px; object-fit: contain;">
+    </div>
+    <div class="mini-card card-right">
+        <img src="IMG/nota 1.png" alt="Carta 2" style="width: 50px; height: 60px; object-fit: contain;">
+    </div>
+</div>
+
+
+                <div class="loading-bar-container">
+                    <div id="loading-progress" class="loading-bar-fill"></div>
+                </div>
+
+                <button id="btn-enter" class="enter-button hidden" type="button">ENTRAR</button>
+            </div>
+        </section>
+
+      
+        <section id="home-screen" class="screen">
+            <div class="screen-content-wrapper">
+                <header class="home-header">
+                    <div class="brand-logo">
+                        <span class="brand-music">Music</span>
+                        <span class="brand-memory">Memory</span>
+                    </div>
+                </header>
+
+                <main class="home-main">
+                    <h2 class="hero-title">ENCONTRE OS PARES E VIVA A MÚSICA!</h2>
+                    <p class="hero-desc">Escolha seu tema favorito, mostre seus conhecimentos e divirta-se!</p>
+
+                    <div class="theme-header">
+                        <span>Escolha seu tema</span>
+                        <div class="carousel-arrows">
+                            <button id="prev-theme" class="arrow-btn" type="button">&#10094;</button>
+                            <button id="next-theme" class="arrow-btn" type="button">&#10095;</button>
+                        </div>
+                    </div>
+
+                    <div class="themes-carousel-container">
+                        <div class="themes-carousel" id="themes-list">
+                            <div class="theme-card" data-theme="ROCK">
+                                <span class="theme-emoji-icon">🎸</span>
+                                <span class="theme-name">ROCK</span>
+                            </div>
+
+                            <div class="theme-card selected" data-theme="POP">
+                                <img src="IMG/disco.png" alt="Pop" class="theme-icon">
+                                <span class="theme-name">POP</span>
+                            </div>
+
+                            <div class="theme-card" data-theme="ELETRÔNICA">
+                                <img src="IMG/dj.png" alt="Eletrônica" class="theme-icon">
+                                <span class="theme-name">ELETRÔNICA</span>
+                            </div>
+
+                            <div class="theme-card" data-theme="CLÁSSICO">
+                                <div class="piano-icon">
+                                    <div class="white-keys"><span></span><span></span><span></span><span></span><span></span></div>
+                                    <div class="black-keys"><span></span><span></span><span class="spacer"></span><span></span><span></span></div>
+                                </div>
+                                <span class="theme-name">CLÁSSICO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="btn-play" class="play-button" type="button">
+                        <span>JOGAR AGORA</span>
+                        <span class="play-triangle">▶</span>
+                    </button>
+                </main>
+            </div>
+
+            <nav class="bottom-nav">
+                <button class="nav-item active" data-target="home-screen" type="button">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    <span>home</span>
+                </button>
+                <button class="nav-item" data-target="ranking-screen" type="button">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+                    <span>ranking</span>
+                </button>
+            </nav>
+        </section>
+
+       
+        <section id="ranking-screen" class="screen">
+            <div class="screen-content-wrapper">
+                <header class="ranking-top-bar">
+                    <button id="btn-rank-back" class="back-btn" style="font-size: 1.5rem;" type="button">&#8592;</button>
+                    <div class="rank-tabs">
+                        <button class="tab-btn active" data-tab="semanal" type="button">Semanal</button>
+                        <button class="tab-btn" data-tab="geral" type="button">Geral</button>
+                    </div>
+                    <button id="btn-clear-ranking" class="clear-rank-btn" type="button">Limpar</button>
+                </header>
+
+                <main class="ranking-main">
+                    <div id="podium-area" class="podium-area"></div>
+                    <div id="ranking-cards-list" class="ranking-cards-list"></div>
+                </main>
+            </div>
+
+            <nav class="bottom-nav">
+                <button class="nav-item" data-target="home-screen" type="button">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    <span>home</span>
+                </button>
+                <button class="nav-item active" data-target="ranking-screen" type="button">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+                    <span>ranking</span>
+                </button>
+            </nav>
+        </section>
+
+     
+        <section id="game-screen" class="screen">
+            <header class="game-header">
+                <button id="btn-back" class="back-btn" type="button">&#8592;</button>
+                <div class="game-titles">
+                    <h2 class="game-main-title">MUSIC MEMORY</h2>
+                    <span id="current-theme-label" class="game-theme-subtitle">POP</span>
+                </div>
+                <div class="header-spacer"></div>
+            </header>
+
+            <div class="scoreboard">
+                <div class="score-item">
+                    <span class="score-label">TEMPO</span>
+                    <span id="timer-display" class="score-value">00:00</span>
+                </div>
+                <div class="score-divider"></div>
+                <div class="score-item">
+                    <span class="score-label">JOGADAS</span>
+                    <span id="moves-display" class="score-value">0</span>
+                </div>
+                <div class="score-divider"></div>
+                <div class="score-item">
+                    <span class="score-label">PARES</span>
+                    <span id="pairs-display" class="score-value">0/6</span>
+                </div>
+            </div>
+
+            <div id="cards-grid" class="cards-grid"></div>
+
+            <footer class="game-footer">
+                <button id="btn-restart" class="restart-btn" type="button">Recomeçar partida</button>
+            </footer>
+        </section>
+
+      
+        <div id="win-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Parabéns! 🎉</h3>
+                <p>Você completou o tema <strong id="win-theme">POP</strong>!</p>
+                <div class="win-stats">
+                    <p>Tempo: <span id="win-time">00:00</span></p>
+                    <p>Jogadas: <span id="win-moves">0</span></p>
+                </div>
+                <button id="btn-play-again" class="play-button modal-btn" type="button">JOGAR NOVAMENTE</button>
+                <button id="btn-see-ranking" class="restart-btn modal-sec-btn" type="button">Ver Ranking</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
